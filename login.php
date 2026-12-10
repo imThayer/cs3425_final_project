@@ -1,0 +1,46 @@
+<?php
+session_start();
+require "db.php";
+
+if (isset($_POST["logout"])) {
+    session_destroy();
+    header("Location: login.php");
+    exit;
+}
+
+if (isset($_POST["login"])) {
+    if (authenticate($_POST["username"], $_POST["password"]) ==1) {
+
+        $_SESSION["username"] = $_POST["username"];
+
+        header("Location: main.php");
+        exit;
+
+    } else {
+        echo '<p style="color:red">incorrect username and password</p>';
+    }
+}
+?>
+
+<html>
+    <head>
+        <title>Login</title>
+    </head>
+    <body>
+        <h1>Login</h1>
+
+        <form action="login.php" method="post">
+            <label>Username:</label>
+            <input type="text" name="username">
+
+            <br><br>
+
+            <label>Password:</label>
+            <input type="password" name="password">
+
+            <br><br>
+
+            <input type="submit" name="login" value="Log in">
+        </form>
+    </body>
+</html>
