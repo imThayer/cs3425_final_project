@@ -7,11 +7,29 @@ $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 return $dbh;
 }
 
-function authenticate($user, $passwd) {
+function cust_authenticate($user, $passwd) {
 try {
     $dbh = connectDB();
     $hashed = hash('sha256', $passwd); 
-    $statement = $dbh->prepare("SELECT count(*) FROM lab8_customer ".
+    $statement = $dbh->prepare("SELECT count(*) FROM Customer ".
+                                "where username = :username and password = :password");
+    $statement->bindParam(":username", $user);
+    $statement->bindParam(":password", $hashed);
+    $result = $statement->execute();
+    $row=$statement->fetch();
+    $dbh=null;
+    return $row[0];
+    } catch (PDOException $e) {
+    print "Error!" . $e->getMessage() . "<br/>";
+    die();
+    }
+}
+
+function emp_authenticate($user, $passwd) {
+try {
+    $dbh = connectDB();
+    $hashed = hash('sha256', $passwd); 
+    $statement = $dbh->prepare("SELECT count(*) FROM Employee ".
                                 "where username = :username and password = :password");
     $statement->bindParam(":username", $user);
     $statement->bindParam(":password", $hashed);
