@@ -9,7 +9,7 @@ requireCustomer();
     <title>Customer Main Page</title>
     <head>Welcome Customer</head>
     <body>
-        <form action="login.php" method="post">
+        <form action="welcome.php" method="post">
             <input type="submit" name="logout" value="Log out">
         </form>
     </body>
