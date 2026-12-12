@@ -1,1 +1,16 @@
-// customer UI + calls into business logic
+<?php// customer UI + calls into business logic
+
+session_start();
+require "common.php";
+requireCustomer();
+?>
+
+<html>
+    <title>Customer Main Page</title>
+    <head>Welcome Customer</head>
+    <body>
+        <form action="login.php" method="post">
+            <input type="submit" name="logout" value="Log out">
+        </form>
+    </body>
+</html>
