@@ -4,8 +4,6 @@
 2. customer login 
 3. customer regristration
 */
-
-
 session_start();
 require "db.php";
 ?>
