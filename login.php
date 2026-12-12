@@ -4,7 +4,7 @@ require "db.php";
 
 if (isset($_POST["logout"])) {
     session_destroy();
-    header("Location: login.php");
+    header("Location: welcome.php");
     exit;
 }
 
