@@ -1,7 +1,5 @@
-// shared utilities (auth checks, validators, render helpers)
-
 <?php
-
+// shared utilities (auth checks, validators, render helpers)
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
