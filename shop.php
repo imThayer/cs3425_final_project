@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["logout"])) {
     exit;
 }
 
-$isEmployee = isset($_SESSION["employee_id"]);
+$isEmployee = isEmployeeLoggedIn();
 
 // Retrieve active products.
 $stmt = $dbh->prepare(
