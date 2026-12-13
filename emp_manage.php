@@ -76,7 +76,7 @@ if ($productId > 0) {
     <p><?php echo h($message); ?></p>
 <?php endif; ?>
 
-<form method="get" action="emp_manage_product.php">
+<form method="get" action="emp_manage.php">
     <label>Product:
         <select name="product_id">
             <?php foreach ($products as $item): ?>
@@ -100,7 +100,7 @@ if ($productId > 0) {
         </a>
     </p>
 
-    <form method="post" action="emp_manage_product.php">
+    <form method="post" action="emp_manage.php">
         <input type="hidden" name="product_id"
                value="<?php echo (int)$product["product_id"]; ?>">
 
