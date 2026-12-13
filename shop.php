@@ -5,6 +5,15 @@ require_once "common.php";
 
 $dbh = connectDB();
 
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["logout"])) {
+    $_SESSION = [];
+    session_destroy();
+    header("Location: shop.php");
+    exit;
+}
+
+$isEmployee = isset($_SESSION["employee_id"]);
+
 // Retrieve active products.
 $stmt = $dbh->prepare(
     "SELECT product_id, product_name, product_description,
@@ -25,9 +34,23 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </head>
 <body>
 
-<form action="welcome.php" method="get">
-    <button type="submit">Log In</button>
-</form>
+<?php if ($isEmployee): ?>
+
+    <form action="emp_main.php" method="get" style="display: inline;">
+        <button type="submit">Back</button>
+    </form>
+
+    <form action="shop.php" method="post" style="display: inline;">
+        <button type="submit" name="logout">Log Out</button>
+    </form>
+
+<?php else: ?>
+
+    <form action="welcome.php" method="get">
+        <button type="submit">Log In</button>
+    </form>
+
+<?php endif; ?>
 
 <h1>Store - Products</h1>
 
