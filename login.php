@@ -22,7 +22,7 @@ if (!isset($_SESSION["login_type"])) {
 
 
 if (isset($_POST["login"])) {
-    if (isset($_SESSION["login_type"] =="employee")){
+    if (isset($_SESSION["login_type"]) =="employee"){
         if (emp_authenticate($_POST["username"], $_POST["password"]) ==1) {
 
             $_SESSION["username"] = $_POST["username"];
@@ -33,7 +33,7 @@ if (isset($_POST["login"])) {
         } else {
             echo '<p style="color:red">incorrect username and password</p>';
         }
-    } else if (isset($_SESSION["login_type"] =="customer")){
+    } else if (isset($_SESSION["login_type"]) =="customer"){
         if (cust_authenticate($_POST["username"], $_POST["password"]) ==1) {
 
             $_SESSION["username"] = $_POST["username"];
@@ -66,7 +66,10 @@ if (isset($_POST["login"])) {
 
             <br><br>
 
-            <input type="submit" name="login" value="Log in">
+            <input type="submit" name="login" value="Log in"> <br>
+        </form>
+        <form action="welcome.php" method="post">
+            <input type="submit" name="logout" value="back">
         </form>
     </body>
 </html>
