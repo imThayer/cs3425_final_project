@@ -36,12 +36,14 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <?php if ($isEmployee): ?>
 
+    <form action="shop.php" method="post">
+        <button type="submit" name="logout">Log Out</button>
+    </form>
     <form action="emp_main.php" method="get" style="display: inline;">
         <button type="submit">Back</button>
     </form>
-
-    <form action="shop.php" method="post" style="display: inline;">
-        <button type="submit" name="logout">Log Out</button>
+    <form action="emp_manage.php" method="manage" style="display: inline;">
+        <button type="submit">Manage</button>
     </form>
 
 <?php else: ?>
