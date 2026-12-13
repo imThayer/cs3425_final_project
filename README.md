@@ -1,3 +1,6 @@
+test url:
+https://classdb.it.mtu.edu/~thayery/welcome.php
+
 # ExpressJS Template for CS3425 Course Project
 This version of the course project will be developed and run on your local machine instead of Guardian/Colossus. Without the classdb web server to process HTTP requests, you need to handle them yourself. ExpressJS is a minimalist web framework that makes setting up the server and routes simple. This template contains dependencies and basic structure to get you started.
 
