@@ -23,5 +23,8 @@ require "db.php";
         <form action="cust_register.php" method="post">
             <input type="submit" name="customer_register" value="Register as Customer">
         </form>
+        <form action="shop.php" method="post">
+            <input type="submit" name="back" value="Back to shop">
+        </form>
     </body>
 </html>
