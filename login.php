@@ -1,75 +1,88 @@
+
 <?php
 session_start();
-require "db.php";
+require_once "db.php";
 
-if (isset($_POST["logout"])) {
-    session_destroy();
-    header("Location: welcome.php");
-    exit;
-}
-
-if (isset($_POST["employee_select"])) {
-    $_SESSION["login_type"] = "employee";
-} elseif (isset($_POST["customer_select"])) {
-    $_SESSION["login_type"] = "customer";
-}
-
-// If someone lands here without choosing, send them back
-if (!isset($_SESSION["login_type"])) {
-    header("Location: welcome.php");
-    exit;
-}
-
+$error = "";
 
 if (isset($_POST["login"])) {
-    if (isset($_SESSION["login_type"]) =="employee"){
-        if (emp_authenticate($_POST["username"], $_POST["password"]) ==1) {
 
-            $_SESSION["username"] = $_POST["username"];
+    $username = trim($_POST["username"]);
+    $password = $_POST["password"];
 
-            header("Location: main.php");
-            exit;
+    // Check customer login
+    $customer = cust_authenticate($username, $password);
 
-        } else {
-            echo '<p style="color:red">incorrect username and password</p>';
-        }
-    } else if (isset($_SESSION["login_type"]) =="customer"){
-        if (cust_authenticate($_POST["username"], $_POST["password"]) ==1) {
+    if ($customer) {
 
-            $_SESSION["username"] = $_POST["username"];
+        session_regenerate_id(true);
 
-            header("Location: main.php");
-            exit;
+        $_SESSION["customer_id"] = $customer["customer_id"];
+        $_SESSION["username"] = $customer["username"];
+        $_SESSION["role"] = "customer";
 
-        } else {
-            echo '<p style="color:red">incorrect username and password</p>';
-        }
+        header("Location: cust_main.php");
+        exit;
     }
+
+    // Check employee login
+    $employee = emp_authenticate($username, $password);
+
+    if ($employee) {
+
+        session_regenerate_id(true);
+
+        $_SESSION["employee_id"] = $employee["employee_id"];
+        $_SESSION["username"] = $employee["username"];
+        $_SESSION["role"] = "employee";
+
+        if ($employee["must_change_password"]) {
+            header("Location: emp_change_password.php");
+        } else {
+            header("Location: emp_main.php");
+        }
+
+        exit;
+    }
+
+    $error = "Incorrect username or password.";
 }
 ?>
 
+<!DOCTYPE html>
 <html>
-    <head>
-        <title>Login</title>
-    </head>
-    <body>
-        <h1>Login</h1>
+<head>
+    <title>Login</title>
+</head>
+<body>
 
-        <form action="login.php" method="post">
-            <label>Username:</label>
-            <input type="text" name="username">
+    <h1>Login</h1>
 
-            <br><br>
+    <?php if ($error !== ""): ?>
+        <p style="color:red">
+            <?php echo htmlspecialchars($error, ENT_QUOTES, "UTF-8"); ?>
+        </p>
+    <?php endif; ?>
 
-            <label>Password:</label>
-            <input type="password" name="password">
+    <form action="login.php" method="post">
 
-            <br><br>
+        <label>Username:</label>
+        <input type="text" name="username" required>
 
-            <input type="submit" name="login" value="Log in"> <br>
-        </form>
-        <form action="welcome.php" method="post">
-            <input type="submit" name="logout" value="back">
-        </form>
-    </body>
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <button type="submit" name="login">Log In</button>
+
+    </form>
+
+    <p>
+        <a href="cust_register.php">Create a customer account</a>
+    </p>
+
+</body>
 </html>
