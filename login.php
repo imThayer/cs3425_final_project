@@ -83,6 +83,9 @@ if (isset($_POST["login"])) {
     <p>
         <a href="cust_register.php">Create a customer account</a>
     </p>
+    <form action="welcome.php" method="get">
+        <button type="submit">Back</button>
+    </form>
 
 </body>
 </html>
