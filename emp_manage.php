@@ -71,7 +71,9 @@ if ($productId > 0) {
 <body>
 
 <h1>Manage Product</h1>
-
+    <form action="emp_main.php" method="post">
+        <input type="submit" value="Back"> <br>
+    </form>
 <?php if ($message !== ""): ?>
     <p><?php echo h($message); ?></p>
 <?php endif; ?>
