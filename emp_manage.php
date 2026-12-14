@@ -28,12 +28,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["save"])) {
                  WHERE product_id = :product_id"
             );
 
+            $dbh->exec(
+                "SET @current_party_type = 'Employee',
+                    @current_party_id = " . (int)$_SESSION["employee_id"]
+            );
+            
             $update->execute([
                 ":price" => $price,
                 ":in_stock" => $stock,
                 ":discontinued" => $discontinued,
                 ":product_id" => $productId
             ]);
+
+            $dbh->exec(
+                "SET @current_party_type = NULL, @current_party_id = NULL"
+            );
 
             $message = "Product updated.";
         } catch (PDOException $e) {
