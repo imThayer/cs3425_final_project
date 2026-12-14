@@ -42,7 +42,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <form action="emp_main.php" method="get" style="display: inline;">
         <button type="submit">Back</button>
     </form>
-    <form action="emp_manage.php" method="manage" style="display: inline;">
+    <form action="emp_manage.php" method="get" style="display: inline;">
         <button type="submit">Manage</button>
     </form>
 
