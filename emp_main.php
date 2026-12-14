@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <?php
 // employee UI
 session_start();
@@ -11,8 +10,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["logout"])) {
     header("Location: welcome.php");
     exit;
 }
-
 ?>
+<!DOCTYPE html>
 <html>
     <p>
         Hello, <?php echo h($_SESSION["username"]); ?>!
