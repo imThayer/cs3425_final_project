@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 require_once "db.php";
@@ -44,7 +45,7 @@ if (isset($_POST["login"])) {
         $_SESSION["role"] = "employee";
 
         if ($employee["must_change_password"]) {
-            header("Location: emp_change_password.php");
+            header("Location: emp_first_login.php");
         } else {
             header("Location: emp_main.php");
         }
