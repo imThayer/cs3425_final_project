@@ -5,6 +5,14 @@ require_once "db.php";
 
 $error = "";
 
+// Handle customer logout
+if (isset($_POST["logout"])) {
+    $_SESSION = [];
+    session_destroy();
+    header("Location: login.php");
+    exit;
+}
+
 if (isset($_POST["login"])) {
 
     $username = trim($_POST["username"]);
