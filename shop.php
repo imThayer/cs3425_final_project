@@ -15,15 +15,42 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["logout"])) {
 $isEmployee = isEmployeeLoggedIn();
 
 // Retrieve active products.
-$stmt = $dbh->prepare(
-    "SELECT product_id, product_name, product_description,
-            price, in_stock, category_name, img
+// Retrieve all categories.
+$categoryStmt = $dbh->query(
+    "SELECT DISTINCT category_name
      FROM Product
-     WHERE discontinued = 0
-     ORDER BY category_name, product_name"
+     ORDER BY category_name"
 );
 
-$stmt->execute();
+$categories = $categoryStmt->fetchAll(PDO::FETCH_COLUMN);
+
+// Get selected category.
+$selectedCategory = $_GET["category"] ?? "";
+
+// Retrieve active products.
+if ($selectedCategory !== "") {
+    $stmt = $dbh->prepare(
+        "SELECT product_id, product_name, product_description,
+                price, in_stock, category_name, img
+         FROM Product
+         WHERE discontinued = 0
+         AND category_name = :category
+         ORDER BY product_name"
+    );
+
+    $stmt->execute(["category" => $selectedCategory]);
+} else {
+    $stmt = $dbh->prepare(
+        "SELECT product_id, product_name, product_description,
+                price, in_stock, category_name, img
+         FROM Product
+         WHERE discontinued = 0
+         ORDER BY category_name, product_name"
+    );
+
+    $stmt->execute();
+}
+
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -33,6 +60,25 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Store - Products</title>
 </head>
 <body>
+
+<form action="shop.php" method="get">
+    <label for="category">Choose a category:</label>
+
+    <select name="category" id="category">
+        <option value="">All Categories</option>
+
+        <?php foreach ($categories as $category): ?>
+            <option value="<?php echo h($category); ?>"
+                <?php echo ($selectedCategory === $category)
+                    ? "selected"
+                    : ""; ?>>
+                <?php echo h($category); ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+
+    <button type="submit">View Products</button>
+</form>
 
 <?php if ($isEmployee): ?>
 
