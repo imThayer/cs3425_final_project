@@ -73,7 +73,9 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <h1>Store - Products</h1>
 
 <p><a href="cust_main.php">Back to Store Home</a></p>
-
+<form action ="cust_cart.php" method="post">
+    <input type="submit" value="View Shopping Cart">
+</form>
 <?php if ($message !== ""): ?>
     <p><?php echo h($message); ?></p>
 <?php endif; ?>
