@@ -39,6 +39,12 @@ requireCustomer();
         </li>
     </ul>
 
+    <form action="cust_change_password.php" method="post">
+        <button type="submit" name="changePass">
+            Change Password
+        </button>
+    </form>
+
     <form action="login.php" method="post">
         <button type="submit" name="logout">
             Log Out
