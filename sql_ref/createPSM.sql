@@ -322,9 +322,9 @@ BEGIN
  NEW.price,
  OLD.in_stock,
  NEW.in_stock,
- NULL,
- NULL,
- NULL
+    @current_party_type,
+    @current_party_id,
+    NULL
  );
  END IF;
  END IF;
