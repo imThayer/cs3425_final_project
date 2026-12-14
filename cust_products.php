@@ -96,6 +96,10 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <body>
 
 <h1>Store - Products</h1>
+<form action="cust_cart.php" method="post">
+    <input type="submit" value="View Shopping Cart">
+</form>
+
 
 <form action="cust_products.php" method="get">
     <label for="category">Choose a category:</label>
