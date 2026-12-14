@@ -50,16 +50,41 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["add_to_cart"])) {
     }
 }
 
-// Retrieve active products.
-$stmt = $dbh->prepare(
-    "SELECT product_id, product_name, product_description,
-            price, in_stock, category_name, img
+$categoryStmt = $dbh->query(
+    "SELECT DISTINCT category_name
      FROM Product
-     WHERE discontinued = 0
-     ORDER BY category_name, product_name"
+     ORDER BY category_name"
 );
 
-$stmt->execute();
+$categories = $categoryStmt->fetchAll(PDO::FETCH_COLUMN);
+
+// Get selected category.
+$selectedCategory = $_GET["category"] ?? "";
+
+// Retrieve active products.
+if ($selectedCategory !== "") {
+    $stmt = $dbh->prepare(
+        "SELECT product_id, product_name, product_description,
+                price, in_stock, category_name, img
+         FROM Product
+         WHERE discontinued = 0
+         AND category_name = :category
+         ORDER BY product_name"
+    );
+
+    $stmt->execute(["category" => $selectedCategory]);
+} else {
+    $stmt = $dbh->prepare(
+        "SELECT product_id, product_name, product_description,
+                price, in_stock, category_name, img
+         FROM Product
+         WHERE discontinued = 0
+         ORDER BY category_name, product_name"
+    );
+
+    $stmt->execute();
+}
+
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -72,10 +97,27 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <h1>Store - Products</h1>
 
-<p><a href="cust_main.php">Back to Store Home</a></p>
-<form action ="cust_cart.php" method="post">
-    <input type="submit" value="View Shopping Cart">
+<form action="cust_products.php" method="get">
+    <label for="category">Choose a category:</label>
+
+    <select name="category" id="category">
+        <option value="">All Categories</option>
+
+        <?php foreach ($categories as $category): ?>
+            <option value="<?php echo h($category); ?>"
+                <?php echo ($selectedCategory === $category)
+                    ? "selected"
+                    : ""; ?>>
+                <?php echo h($category); ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+
+    <button type="submit">View Products</button>
 </form>
+
+<p><a href="cust_main.php">Back to Store Home</a></p>
+
 <?php if ($message !== ""): ?>
     <p><?php echo h($message); ?></p>
 <?php endif; ?>
