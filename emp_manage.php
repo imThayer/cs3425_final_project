@@ -22,17 +22,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["save"])) {
         try {
             $update = $dbh->prepare(
                 "UPDATE Product
-                 SET price = :price,
-                     in_stock = :in_stock,
-                     discontinued = :discontinued
-                 WHERE product_id = :product_id"
+                SET price = :price,
+                    in_stock = :in_stock,
+                    discontinued = :discontinued
+                WHERE product_id = :product_id"
             );
 
+            // Start transaction
+            $dbh->beginTransaction();
+
+            // Identify the employee for the history trigger
             $dbh->exec(
                 "SET @current_party_type = 'Employee',
                     @current_party_id = " . (int)$_SESSION["employee_id"]
             );
-            
+
+            // Update product; trigger writes the history record
             $update->execute([
                 ":price" => $price,
                 ":in_stock" => $stock,
@@ -40,17 +45,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["save"])) {
                 ":product_id" => $productId
             ]);
 
+            // Clear employee information
             $dbh->exec(
                 "SET @current_party_type = NULL, @current_party_id = NULL"
             );
 
+            // Commit both changes
+            $dbh->commit();
+
             $message = "Product updated.";
+
         } catch (PDOException $e) {
+            if ($dbh->inTransaction()) {
+                $dbh->rollBack();
+            }
+
+            // Make sure employee information does not carry over
+            $dbh->exec(
+                "SET @current_party_type = NULL, @current_party_id = NULL"
+            );
+
             error_log($e->getMessage());
             $message = "Could not update the product. Please try again.";
         }
     }
 }
+
 
 // All products for the dropdown, including discontinued ones.
 $products = $dbh->query(
